@@ -1,0 +1,42 @@
+<nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+    <!-- Brand -->
+    <a class="navbar-brand" href="#">Gestion Livres</a>
+    <!-- Links -->
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" routerLink="/livres">Home</a>
+        </li>
+        <!-- Dropdown -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbardrop" data-bs-toggle="dropdown">
+                Livres
+            </a>
+            <div class="dropdown-menu">
+                @if(authService.isAdmin()) {
+        <li><a class="dropdown-item" routerLink="/add-livre">Ajouter</a></li>
+        }
+        <a class="dropdown-item" href="#">Lister</a>
+        <li><a class="dropdown-item" routerLink="/rechercheParGenre">Recherche Par Genre</a></li>
+        <li><a class="dropdown-item" routerLink="/rechercheParTitre">Recherche Par Titre</a></li>
+        <a class="dropdown-item" routerLink="/listeGenres">Gestion des genres</a>
+        </div>
+        </li>
+    </ul>
+    <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbardrop" data-bs-toggle="dropdown">
+                [{{authService.loggedUser}}]
+            </a>
+            <div class="dropdown-menu">
+                @if(!authService.isloggedIn){
+        <li><a class="dropdown-item" routerLink="/login">Login</a></li>
+        }
+        @else {
+        <li><a class="dropdown-item" (click)="onLogout()">Logout</a></li>
+        }
+        <a class="dropdown-item" href="#">Profile</a>
+        </div>
+        </li>
+    </ul>
+</nav>
+<router-outlet></router-outlet>

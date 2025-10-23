@@ -1,0 +1,47 @@
+<div class="container mt-4">
+   <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+    <label>Genres</label>
+    <select class="form-control" [(ngModel)]="IdGenre" (change)="onChange()">
+      @for(genre of genres; track genre.idGenre) {
+        <option value="{{genre.idGenre}}">{{genre.nomGenre}}</option>
+      }
+    </select>
+  </div>
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      
+      <table class="table table-striped">
+        <tr>
+          <th>Id</th>
+          <th>Titre</th>
+          <th>Prix</th>
+          <th>Date de Publication</th>
+          <th>Genre</th>
+        </tr>
+        @for (livre of livres; track livre.idLivre; let index = $index; let nbr = $count) {
+          <tbody>
+            <tr>
+              <td>{{ livre.idLivre }}</td>
+              <td>{{ livre.titre }}</td>
+              <td>{{ livre.prixLivre }}</td>
+              <td>{{ livre.datePublication | date:'dd/MM/yyyy' }}</td>
+              <td>{{livre.genre?.nomGenre}}</td>
+            </tr>
+          </tbody>
+        }
+
+   
+        @empty {
+          <h1>Aucun livre trouvé !</h1>
+        }
+
+  
+        @for (livre of livres; track livre.idLivre; let index = $index; let nbr = $count; let first = $first) {
+          @if (first) {
+            <h1>Nombre : {{ nbr }}</h1>
+          }
+        }
+      </table>
+    </div>
+  </div>
+</div>
